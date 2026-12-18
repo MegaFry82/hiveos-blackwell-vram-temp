@@ -1,0 +1,13 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  tests:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Syntax
+        run: bash -n install.sh && bash -n tests/run-tests.sh && bash -n tests/wrapper-selftest.sh
+      - name: Wrapper logic (fake cards)
+        run: sudo VT_TEST_OK=1 bash tests/wrapper-selftest.sh
+      - name: Installer on a mock gpu-stats
+        run: sudo VT_TEST_OK=1 bash tests/run-tests.sh
